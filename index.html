@@ -1,0 +1,1522 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Zoomwithtara × Coca-Cola Studio Colombia · Propuesta Comercial</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Antonio:wght@400;500;600;700&family=League+Spartan:wght@300;400;500;600;700&family=Architects+Daughter&display=swap" rel="stylesheet" />
+
+<style>
+  :root {
+    --orange: #F47A2A;
+    --orange-dark: #D46A1A;
+    --black: #1A1A1A;
+    --cream: #FFF1D6;
+    --paper: #F5EFE2;
+    --coca-red: #F40009;
+    --ink: #1A1A1A;
+
+    /* type scale @ 1920×1080 */
+    --type-mega: 240px;
+    --type-display: 168px;
+    --type-title: 96px;
+    --type-section: 64px;
+    --type-subtitle: 44px;
+    --type-body: 30px;
+    --type-small: 22px;
+    --type-eyebrow: 17px;
+
+    --pad-x: 110px;
+    --pad-y: 90px;
+    --gap-title: 44px;
+    --gap-item: 28px;
+
+    --font-display: 'Antonio', sans-serif;
+    --font-body: 'League Spartan', sans-serif;
+    --font-hand: 'Architects Daughter', cursive;
+  }
+
+  html, body {
+    margin: 0; padding: 0;
+    background: #000;
+    font-family: var(--font-body);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  deck-stage > section {
+    background: var(--cream);
+    overflow: hidden;
+    position: relative;
+  }
+
+  /* ----- Bg variants ----- */
+  .bg-cream { background: var(--cream); color: var(--ink); }
+  .bg-black { background: var(--black); color: var(--cream); }
+  .bg-orange { background: var(--orange); color: white; }
+  .bg-coca { background: var(--coca-red); color: white; }
+
+  /* ----- Typography utilities ----- */
+  .display { font-family: var(--font-display); font-weight: 700; line-height: 0.9; letter-spacing: -0.005em; }
+  .display-tight { font-family: var(--font-display); font-weight: 700; line-height: 0.85; letter-spacing: -0.015em; }
+  .body { font-family: var(--font-body); font-weight: 400; line-height: 1.35; }
+  .hand { font-family: var(--font-hand); line-height: 1.2; }
+  .eyebrow {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: var(--type-eyebrow);
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+  .eyebrow-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .eyebrow-dot {
+    width: 10px; height: 10px;
+    background: var(--orange);
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  /* ----- Slide chrome ----- */
+  .slide-pad {
+    position: absolute;
+    inset: 0;
+    padding: var(--pad-y) var(--pad-x);
+    box-sizing: border-box;
+  }
+
+  .slide-footer {
+    position: absolute;
+    left: var(--pad-x);
+    right: var(--pad-x);
+    bottom: 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    font-family: var(--font-body);
+    font-size: var(--type-small);
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 500;
+    opacity: 0.65;
+  }
+  .slide-footer .l, .slide-footer .r { display: flex; gap: 22px; }
+  .slide-footer .num { font-family: var(--font-display); font-weight: 700; letter-spacing: 0.05em; opacity: 0.95; }
+
+  /* ----- Doodle helper ----- */
+  .doodle {
+    position: absolute;
+    pointer-events: none;
+    object-fit: contain;
+  }
+  .tint-orange { filter: brightness(0) saturate(100%) invert(54%) sepia(85%) saturate(2014%) hue-rotate(347deg) brightness(99%) contrast(94%); }
+  .tint-white { filter: brightness(0) invert(1); }
+  .tint-cream { filter: brightness(0) saturate(100%) invert(95%) sepia(15%) saturate(379%) hue-rotate(335deg) brightness(106%) contrast(99%); }
+  .tint-coca { filter: brightness(0) saturate(100%) invert(15%) sepia(98%) saturate(7000%) hue-rotate(355deg) brightness(95%) contrast(105%); }
+  .tint-black { filter: brightness(0); }
+
+  /* ============ SLIDE 1 — PORTADA ============ */
+  .s1 {
+    background: var(--cream);
+  }
+  .s1 .crosshair {
+    position: absolute;
+    width: 20px; height: 20px;
+    color: rgba(0,0,0,0.3);
+  }
+  .s1 .crosshair::before, .s1 .crosshair::after {
+    content: '';
+    position: absolute;
+    background: currentColor;
+  }
+  .s1 .crosshair::before { top: 50%; left: 0; right: 0; height: 1px; transform: translateY(-50%); }
+  .s1 .crosshair::after { left: 50%; top: 0; bottom: 0; width: 1px; transform: translateX(-50%); }
+  .s1 .crosshair.tl { top: 60px; left: 60px; }
+  .s1 .crosshair.tr { top: 60px; right: 60px; }
+  .s1 .crosshair.bl { bottom: 60px; left: 60px; }
+  .s1 .crosshair.br { display: none; }
+
+  .s1 .top-row {
+    position: absolute;
+    top: 60px;
+    left: var(--pad-x);
+    right: var(--pad-x);
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .s1 .top-row .brand-mark {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 0.22em;
+  }
+  .s1 .top-row .meta {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 14px;
+    letter-spacing: 0.24em;
+    opacity: 0.55;
+    white-space: nowrap;
+  }
+  .s1 .stack {
+    position: absolute;
+    top: 190px;
+    left: var(--pad-x);
+    right: var(--pad-x);
+  }
+  .s1 .for-line {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    margin-bottom: 32px;
+  }
+  .s1 .for-line .label {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 18px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(0,0,0,0.6);
+    white-space: nowrap;
+  }
+  .s1 .for-line .rule {
+    width: 120px;
+    height: 1.5px;
+    background: var(--ink);
+    flex-shrink: 0;
+  }
+  .s1 .coca-title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 220px;
+    line-height: 0.86;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    margin: 0;
+    white-space: nowrap;
+  }
+  .s1 .studio-line {
+    display: block;
+    margin-top: 22px;
+  }
+  .s1 .studio-line .studio {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 84px;
+    letter-spacing: 0.04em;
+    color: var(--orange);
+    line-height: 1;
+    display: inline-block;
+  }
+  .s1 .studio-line .colombia {
+    font-family: var(--font-hand);
+    font-size: 32px;
+    color: rgba(0,0,0,0.65);
+    transform: rotate(-2deg);
+    display: block;
+    margin-top: 18px;
+    margin-left: 4px;
+    white-space: nowrap;
+  }
+  .s1 .by-line {
+    display: none;
+  }
+
+  /* Partnership lockup */
+  .s1 .lockup {
+    position: absolute;
+    left: var(--pad-x);
+    bottom: 200px;
+    display: flex;
+    align-items: center;
+    gap: 30px;
+  }
+  .s1 .lockup .pair {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .s1 .lockup .badge {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: var(--ink);
+    flex-shrink: 0;
+    box-shadow: 0 2px 0 rgba(0,0,0,0.05), 0 14px 32px -10px rgba(0,0,0,0.25);
+  }
+  .s1 .lockup .badge img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .s1 .lockup .label {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 22px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink);
+    line-height: 1.15;
+  }
+  .s1 .lockup .label .sub {
+    display: block;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 13px;
+    letter-spacing: 0.16em;
+    color: rgba(0,0,0,0.5);
+    margin-top: 4px;
+  }
+  .s1 .lockup .x {
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 52px;
+    color: var(--orange);
+    line-height: 1;
+    margin: 0 6px;
+  }
+  .s1 .slogan {
+    position: absolute;
+    bottom: 70px;
+    left: var(--pad-x);
+    right: var(--pad-x);
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 26px;
+    letter-spacing: 0.03em;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    color: var(--ink);
+  }
+  .s1 .slogan .pg {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 16px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    white-space: nowrap;
+  }
+  .s1 .doodle-oval-s1 {
+    width: 480px;
+    top: 270px;
+    right: 60px;
+    opacity: 0.2;
+    transform: rotate(8deg);
+  }
+  .s1 .doodle-smiley-s1 {
+    width: 90px;
+    top: 350px;
+    right: 200px;
+    opacity: 0.95;
+  }
+  .s1 .doodle-asterisk-s1 {
+    width: 120px;
+    bottom: 220px;
+    right: 150px;
+    opacity: 0.85;
+  }
+
+  /* ============ SLIDE 2 — SOBRE ZOOMWITHTARA (BLACK) ============ */
+  .s2 { background: var(--black); color: var(--cream); }
+  .s2 .grid {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    grid-template-columns: 680px 1fr;
+  }
+  .s2 .photo {
+    background: url('assets/photo-17.jpg') center / cover;
+    position: relative;
+    overflow: hidden;
+  }
+  .s2 .photo::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,0) 55%, rgba(0,0,0,0.45) 100%);
+  }
+  .s2 .photo-tag {
+    position: absolute;
+    left: 40px; bottom: 40px;
+    font-family: var(--font-hand);
+    font-size: 28px;
+    color: var(--cream);
+    transform: rotate(-2deg);
+  }
+  .s2 .photo-doodle {
+    position: absolute;
+    width: 110px;
+    top: 40px;
+    right: 40px;
+    opacity: 0.95;
+  }
+  .s2 .right {
+    padding: 80px 90px 80px 70px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 30px;
+    min-width: 0;
+  }
+  .s2 .eyebrow { color: var(--orange); }
+  .s2 .title-block .title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 62px;
+    line-height: 1.02;
+    letter-spacing: -0.005em;
+    margin: 16px 0 0;
+    color: var(--cream);
+  }
+  .s2 .title-block .title em {
+    font-style: normal;
+    color: var(--orange);
+  }
+  .s2 .title-block .sub {
+    font-family: var(--font-hand);
+    font-size: 26px;
+    margin-top: 24px;
+    color: rgba(255,241,214,0.7);
+    line-height: 1.3;
+  }
+  .s2 .copy {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 22px;
+    line-height: 1.45;
+    color: rgba(255,241,214,0.78);
+  }
+  .s2 .stats {
+    display: flex;
+    gap: 40px;
+    border-top: 1.5px solid rgba(255,241,214,0.2);
+    border-bottom: 1.5px solid rgba(255,241,214,0.2);
+    padding: 22px 0;
+  }
+  .s2 .stat { flex: 1; min-width: 0; }
+  .s2 .stat .num {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 64px;
+    line-height: 0.9;
+    color: var(--cream);
+  }
+  .s2 .stat .num em { color: var(--orange); font-style: normal; }
+  .s2 .stat .lbl {
+    font-family: var(--font-body);
+    font-size: 14px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255,241,214,0.55);
+    font-weight: 500;
+    margin-top: 8px;
+    line-height: 1.3;
+  }
+  .s2 .services-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .s2 .chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 10px 18px;
+    border: 1.5px solid rgba(255,241,214,0.45);
+    border-radius: 999px;
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 16px;
+    letter-spacing: 0.01em;
+    color: var(--cream);
+    white-space: nowrap;
+  }
+  .s2 .chip.star {
+    background: var(--orange);
+    border-color: var(--orange);
+    color: var(--black);
+    font-weight: 700;
+  }
+  .s2 .chip.star::before {
+    content: '★';
+    margin-right: 8px;
+    color: var(--black);
+  }
+
+  /* ============ SLIDE 3 — METODOLOGÍA (CREAM) ============ */
+  .s3 { background: var(--cream); color: var(--ink); }
+  .s3 .header {
+    position: absolute;
+    top: var(--pad-y);
+    left: var(--pad-x);
+    right: var(--pad-x);
+  }
+  .s3 .eyebrow { color: var(--orange); }
+  .s3 .title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 116px;
+    line-height: 0.92;
+    letter-spacing: -0.005em;
+    margin: 24px 0 0;
+    color: var(--ink);
+  }
+  .s3 .title em { font-style: normal; color: var(--orange); }
+  .s3 .steps {
+    position: absolute;
+    top: 380px;
+    left: var(--pad-x);
+    right: var(--pad-x);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+  }
+  .s3 .step {
+    border-top: 2px solid var(--ink);
+    padding-top: 22px;
+  }
+  .s3 .step .num {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 80px;
+    line-height: 0.9;
+    color: var(--orange);
+    letter-spacing: -0.02em;
+  }
+  .s3 .step h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 36px;
+    margin: 12px 0 10px;
+    letter-spacing: -0.005em;
+    color: var(--ink);
+  }
+  .s3 .step p {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 19px;
+    line-height: 1.42;
+    margin: 0;
+    color: rgba(0,0,0,0.65);
+  }
+  .s3 .diff {
+    position: absolute;
+    left: var(--pad-x);
+    right: var(--pad-x);
+    bottom: 120px;
+    background: var(--black);
+    color: var(--cream);
+    padding: 32px 44px;
+    display: flex;
+    align-items: center;
+    gap: 36px;
+    border-radius: 4px;
+  }
+  .s3 .diff .lbl {
+    font-family: var(--font-hand);
+    font-size: 26px;
+    flex-shrink: 0;
+    line-height: 1.1;
+    max-width: 220px;
+    color: rgba(255,241,214,0.7);
+  }
+  .s3 .diff .lbl strong {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 34px;
+    letter-spacing: -0.005em;
+    display: block;
+    color: var(--orange);
+  }
+  .s3 .diff .divider {
+    width: 2px;
+    align-self: stretch;
+    background: rgba(255,241,214,0.22);
+    flex-shrink: 0;
+  }
+  .s3 .diff .copy {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 21px;
+    line-height: 1.42;
+    color: var(--cream);
+    max-width: 1100px;
+  }
+  .s3 .diff .copy strong { font-weight: 700; color: var(--orange); }
+  .s3 .doodle-wave-s3 {
+    position: absolute;
+    width: 220px;
+    top: 80px;
+    right: 110px;
+    opacity: 0.5;
+  }
+
+  /* ============ SLIDE 4 — COCA-COLA PROPUESTA ============ */
+  .s4 { background: var(--coca-red); color: white; overflow: hidden; }
+  .s4::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at top right, rgba(255,255,255,0.08), transparent 50%),
+      radial-gradient(ellipse at bottom left, rgba(0,0,0,0.15), transparent 50%);
+    pointer-events: none;
+  }
+  .s4 .corner-mark {
+    position: absolute;
+    top: 50px;
+    left: var(--pad-x);
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 17px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.85);
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .s4 .corner-mark::before {
+    content: '';
+    width: 10px; height: 10px;
+    background: white;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .s4 .corner-mark-r {
+    position: absolute;
+    top: 50px;
+    right: var(--pad-x);
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 17px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.85);
+  }
+  .s4 .coke-stamp {
+    position: absolute;
+    top: 110px;
+    right: 90px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    overflow: hidden;
+    background: #F40009;
+    box-shadow: 0 4px 0 rgba(0,0,0,0.1), 0 22px 50px -16px rgba(0,0,0,0.45);
+    z-index: 3;
+    border: 5px solid white;
+  }
+  .s4 .coke-stamp img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .s4 .hero {
+    position: absolute;
+    top: 130px;
+    left: var(--pad-x);
+    right: var(--pad-x);
+  }
+  .s4 .hero .for {
+    font-family: var(--font-hand);
+    font-size: 44px;
+    color: white;
+    transform: rotate(-2deg);
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+  .s4 .hero .name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 220px;
+    line-height: 0.85;
+    letter-spacing: -0.025em;
+    color: white;
+    margin: 0;
+  }
+  .s4 .hero .name span { display: block; }
+  .s4 .hero .name .studio {
+    font-weight: 600;
+    color: white;
+    font-size: 82px;
+    letter-spacing: 0.03em;
+    margin-top: 8px;
+    opacity: 0.92;
+  }
+  .s4 .flow {
+    position: absolute;
+    left: var(--pad-x);
+    right: var(--pad-x);
+    bottom: 290px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    align-items: stretch;
+  }
+  .s4 .flow .step {
+    padding: 0 26px;
+    position: relative;
+    border-right: 1.5px solid rgba(255,255,255,0.22);
+  }
+  .s4 .flow .step:first-child { padding-left: 0; }
+  .s4 .flow .step:last-child { border-right: none; padding-right: 0; }
+  .s4 .flow .step .num {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 36px;
+    color: rgba(255,255,255,0.55);
+    letter-spacing: 0.05em;
+    margin-bottom: 16px;
+  }
+  .s4 .flow .step h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 38px;
+    line-height: 1;
+    letter-spacing: -0.005em;
+    margin: 0 0 14px;
+    color: white;
+  }
+  .s4 .flow .step p {
+    font-family: var(--font-body);
+    font-weight: 400;
+    font-size: 20px;
+    line-height: 1.4;
+    color: rgba(255,255,255,0.85);
+    margin: 0;
+  }
+  .s4 .pillars {
+    position: absolute;
+    left: var(--pad-x);
+    right: var(--pad-x);
+    bottom: 110px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 30px;
+    border-top: 1.5px solid rgba(255,255,255,0.35);
+  }
+  .s4 .pillars .pillar {
+    display: flex;
+    align-items: baseline;
+    gap: 14px;
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 22px;
+    letter-spacing: 0.04em;
+    color: white;
+  }
+  .s4 .pillars .pillar .n {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 38px;
+    color: white;
+    line-height: 1;
+  }
+
+  /* ============ SLIDE 5 — REFERENCIAS (CREAM, real logos) ============ */
+  .s5 { background: var(--cream); }
+  .s5 .header {
+    position: absolute;
+    top: var(--pad-y);
+    left: var(--pad-x);
+    right: var(--pad-x);
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+  }
+  .s5 .header .title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 88px;
+    line-height: 0.95;
+    letter-spacing: -0.005em;
+    margin: 18px 0 0;
+    max-width: 1180px;
+  }
+  .s5 .header .title em { font-style: normal; color: var(--orange); }
+  .s5 .header .right {
+    text-align: right;
+    flex-shrink: 0;
+  }
+  .s5 .header .right .num {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 108px;
+    color: var(--orange);
+    line-height: 0.9;
+    margin: 0;
+  }
+  .s5 .header .right .lbl {
+    font-family: var(--font-body);
+    font-size: 14px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(0,0,0,0.55);
+    font-weight: 500;
+    margin-top: 4px;
+  }
+  .s5 .logos {
+    position: absolute;
+    left: var(--pad-x);
+    right: var(--pad-x);
+    top: 380px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 16px;
+    height: 530px;
+  }
+  .s5 .logos .cell {
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+    background: white;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.04), 0 8px 24px -12px rgba(0,0,0,0.18);
+  }
+  .s5 .logos .cell img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .s5 .logos .cell.stat-card {
+    background: var(--orange);
+    display: flex !important;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 24px;
+    gap: 14px;
+  }
+  .s5 .logos .cell.stat-card .stat-num {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 124px;
+    line-height: 0.85;
+    letter-spacing: -0.02em;
+    color: white;
+  }
+  .s5 .logos .cell.stat-card .stat-lbl {
+    font-family: var(--font-body);
+    font-weight: 600;
+    font-size: 16px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    line-height: 1.3;
+    color: rgba(255,255,255,0.95);
+    max-width: 80%;
+  }
+  .s5 .quote {
+    position: absolute;
+    left: var(--pad-x);
+    right: var(--pad-x);
+    bottom: 60px;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 40px;
+  }
+  .s5 .quote .text {
+    font-family: var(--font-hand);
+    font-size: 26px;
+    color: var(--ink);
+    line-height: 1.32;
+    max-width: 1000px;
+  }
+  .s5 .quote .text strong { color: var(--orange); }
+  .s5 .quote .credit {
+    font-family: var(--font-body);
+    font-size: 13px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: rgba(0,0,0,0.55);
+    font-weight: 500;
+    text-align: right;
+    line-height: 1.5;
+  }
+
+  /* ============ SLIDE 6 — CIERRE ============ */
+  .s6 { background: var(--orange); color: white; overflow: hidden; }
+  .s6 .photo {
+    position: absolute;
+    top: 0; right: 0;
+    width: 480px;
+    height: 100%;
+    background: url('assets/photo-84.jpg') center 30% / cover;
+  }
+  .s6 .photo::after {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(270deg, rgba(244,122,42,0) 0%, rgba(244,122,42,0.55) 60%, rgba(244,122,42,1) 100%);
+  }
+  .s6 .content {
+    position: absolute;
+    inset: 0;
+    padding: 70px 90px 70px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .s6 .top {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .s6 .top .eyebrow { color: white; }
+  .s6 .center { max-width: 1240px; }
+  .s6 .center .for-hand {
+    font-family: var(--font-hand);
+    font-size: 30px;
+    margin-bottom: 14px;
+    color: rgba(255,255,255,0.92);
+    display: inline-block;
+    transform: rotate(-2deg);
+  }
+  .s6 .center .title {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 220px;
+    line-height: 0.88;
+    letter-spacing: -0.02em;
+    color: white;
+    margin: 0;
+  }
+  .s6 .center .sub {
+    font-family: var(--font-body);
+    font-weight: 500;
+    font-size: 22px;
+    margin-top: 28px;
+    color: rgba(255,255,255,0.92);
+    max-width: 780px;
+    line-height: 1.4;
+  }
+  .s6 .contact {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    padding-top: 24px;
+    border-top: 2px solid rgba(255,255,255,0.5);
+    max-width: 1280px;
+  }
+  .s6 .contact .item .lbl {
+    font-family: var(--font-body);
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    font-weight: 600;
+    color: rgba(255,255,255,0.85);
+    margin-bottom: 6px;
+  }
+  .s6 .contact .item .val {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 24px;
+    color: white;
+    letter-spacing: 0.005em;
+    line-height: 1.15;
+  }
+  .s6 .doodle-asterisk-s6 {
+    width: 130px;
+    top: 110px;
+    right: 540px;
+    opacity: 0.85;
+    z-index: 5;
+  }
+  .s6 .doodle-swoosh-s6 {
+    width: 240px;
+    bottom: 260px;
+    right: 540px;
+    opacity: 0.35;
+  }
+
+  /* ----- Section footer used by some slides ----- */
+  /* ----- Slide footers: removed from S2 / S5 / S6 where bottom content lives ----- */
+  .s1 .slide-footer, .s2 .slide-footer, .s5 .slide-footer, .s6 .slide-footer { display: none !important; }
+  .s3 .slide-footer, .s4 .slide-footer { color: var(--ink); }
+  .s3 .slide-footer { color: var(--ink); }
+  .s4 .slide-footer { color: rgba(255,255,255,0.8); }
+
+  /* ----- Helper - tape ----- */
+  .tape {
+    position: absolute;
+    width: 220px;
+    height: 50px;
+    background: rgba(0,0,0,0.08);
+    transform: rotate(-4deg);
+  }
+
+  /* ===== ANIMACIONES DINÁMICAS ===== */
+
+  /* Entrada suave */
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideInLeft {
+    from { opacity: 0; transform: translateX(-40px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes slideInRight {
+    from { opacity: 0; transform: translateX(40px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.95); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* Movimientos fluidos */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-12px); }
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.7; }
+  }
+
+  @keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+  }
+
+  /* Aplicar animaciones a elementos */
+  .s1 .crosshair { animation: scaleIn 0.6s ease-out; pointer-events: auto; cursor: pointer; }
+  .s1 .crosshair:hover { color: var(--orange); transform: scale(1.5); }
+
+  .s1 .top-row { animation: slideInLeft 0.7s ease-out 0.1s both; }
+  .s1 .meta { animation: fadeInUp 0.7s ease-out 0.2s both; }
+  .s1 .stack { animation: slideInLeft 0.7s ease-out 0.3s both; }
+  .s1 .lockup { animation: fadeInUp 0.7s ease-out 0.4s both; }
+  .s1 .slogan { animation: slideInLeft 0.7s ease-out 0.5s both; }
+
+  .s1 .coca-title {
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer;
+  }
+  .s1 .coca-title:hover {
+    letter-spacing: 0.02em;
+    color: var(--orange);
+    text-shadow: 0 8px 25px rgba(244, 122, 42, 0.25);
+  }
+
+  .s1 .studio {
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer;
+  }
+  .s1 .studio:hover {
+    transform: scale(1.08);
+    text-shadow: 0 4px 12px rgba(244, 122, 42, 0.3);
+  }
+
+  .s1 .doodle-asterisk-s1 { animation: float 4s ease-in-out infinite, rotate 25s linear infinite; }
+  .s1 .doodle-smiley-s1 { animation: float 3.5s ease-in-out infinite 0.5s; }
+  .s1 .doodle-oval-s1 { animation: float 5s ease-in-out infinite 1s; }
+
+  .s1 .badge {
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer;
+  }
+  .s1 .badge:hover {
+    transform: translateY(-10px) scale(1.08);
+    box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+  }
+
+  /* SLIDE 2 */
+  .s2 .grid { animation: slideInRight 0.8s ease-out 0.2s both; }
+  .s2 .photo { transition: all 0.5s ease; cursor: pointer; }
+  .s2 .photo:hover { transform: scale(1.04); }
+  .s2 .right { animation: slideInRight 0.8s ease-out 0.3s both; }
+
+  .s2 .stat {
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  .s2 .stat:hover {
+    transform: translateX(8px);
+  }
+  .s2 .stat:hover .num {
+    color: var(--orange);
+    font-size: 72px;
+  }
+
+  .s2 .chip {
+    animation: scaleIn 0.6s ease-out;
+    animation-fill-mode: both;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+
+  .s2 .chip:nth-child(1) { animation-delay: 0.4s; }
+  .s2 .chip:nth-child(2) { animation-delay: 0.45s; }
+  .s2 .chip:nth-child(3) { animation-delay: 0.5s; }
+  .s2 .chip:nth-child(4) { animation-delay: 0.55s; }
+  .s2 .chip:nth-child(5) { animation-delay: 0.6s; }
+  .s2 .chip:nth-child(6) { animation-delay: 0.65s; }
+
+  .s2 .chip:hover {
+    background: var(--orange) !important;
+    border-color: var(--orange) !important;
+    color: white !important;
+    transform: translateY(-4px);
+  }
+
+  /* SLIDE 3 */
+  .s3 .header { animation: slideInLeft 0.8s ease-out 0.1s both; }
+  .s3 .title { transition: all 0.3s ease; cursor: pointer; }
+  .s3 .title:hover { color: var(--orange); }
+
+  .s3 .doodle-wave-s3 { animation: float 4s ease-in-out infinite; }
+
+  .s3 .step {
+    animation: slideInLeft 0.8s ease-out both;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    border-radius: 4px;
+  }
+
+  .s3 .step:nth-child(1) { animation-delay: 0.2s; }
+  .s3 .step:nth-child(2) { animation-delay: 0.3s; }
+  .s3 .step:nth-child(3) { animation-delay: 0.4s; }
+  .s3 .step:nth-child(4) { animation-delay: 0.5s; }
+
+  .s3 .step:hover {
+    transform: translateY(-6px);
+    padding: 16px;
+    background: rgba(0,0,0,0.02);
+  }
+
+  .s3 .step:hover .num {
+    font-size: 90px;
+    color: var(--orange);
+  }
+
+  .s3 .diff {
+    transition: all 0.3s ease;
+    cursor: pointer;
+    animation: fadeInUp 0.8s ease-out 0.3s both;
+  }
+  .s3 .diff:hover {
+    box-shadow: 0 15px 40px rgba(244, 122, 42, 0.2);
+    transform: translateY(-4px);
+  }
+
+  /* SLIDE 4 */
+  .s4 .hero { animation: slideInLeft 0.8s ease-out 0.1s both; }
+  .s4 .coke-stamp {
+    animation: float 4s ease-in-out infinite;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer;
+  }
+  .s4 .coke-stamp:hover {
+    transform: scale(1.12) translateY(-12px);
+    box-shadow: 0 4px 0 rgba(0,0,0,0.1), 0 35px 70px rgba(0,0,0,0.4);
+  }
+
+  .s4 .name {
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  .s4 .name:hover {
+    letter-spacing: -0.015em;
+    text-shadow: 0 8px 25px rgba(0,0,0,0.25);
+  }
+
+  .s4 .flow .step {
+    animation: slideInRight 0.8s ease-out both;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    padding: 14px 26px;
+    border-radius: 4px;
+  }
+
+  .s4 .flow .step:nth-child(1) { animation-delay: 0.3s; }
+  .s4 .flow .step:nth-child(2) { animation-delay: 0.35s; }
+  .s4 .flow .step:nth-child(3) { animation-delay: 0.4s; }
+  .s4 .flow .step:nth-child(4) { animation-delay: 0.45s; }
+
+  .s4 .flow .step:hover h3,
+  .s4 .flow .step:hover .num {
+    color: rgba(255,255,255,1);
+    text-shadow: 0 4px 12px rgba(0,0,0,0.2);
+  }
+
+  .s4 .pillars { animation: fadeInUp 0.8s ease-out 0.4s both; }
+  .s4 .pillar {
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  .s4 .pillar:hover .n {
+    font-size: 45px;
+    color: rgba(255,255,255,0.95);
+  }
+
+  /* SLIDE 5 */
+  .s5 .header { animation: slideInLeft 0.8s ease-out 0.1s both; }
+  .s5 .cell {
+    animation: scaleIn 0.6s ease-out both;
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer;
+    border-radius: 6px;
+  }
+
+  .s5 .cell:nth-child(1) { animation-delay: 0.2s; }
+  .s5 .cell:nth-child(2) { animation-delay: 0.25s; }
+  .s5 .cell:nth-child(3) { animation-delay: 0.3s; }
+  .s5 .cell:nth-child(4) { animation-delay: 0.35s; }
+  .s5 .cell:nth-child(5) { animation-delay: 0.4s; }
+  .s5 .cell:nth-child(6) { animation-delay: 0.45s; }
+
+  .s5 .cell:hover {
+    transform: translateY(-10px) scale(1.03);
+    box-shadow: 0 20px 50px rgba(244, 122, 42, 0.2);
+  }
+
+  .s5 .cell img {
+    transition: all 0.4s ease;
+  }
+  .s5 .cell:hover img {
+    transform: scale(1.08);
+  }
+
+  .s5 .cell.stat-card {
+    transition: all 0.3s ease;
+  }
+  .s5 .cell.stat-card:hover {
+    background: var(--orange-dark);
+  }
+
+  .s5 .quote { animation: slideInLeft 0.8s ease-out 0.4s both; }
+  .s5 .quote .text {
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  .s5 .quote .text:hover {
+    color: var(--orange);
+  }
+
+  /* SLIDE 6 */
+  .s6 .photo {
+    transition: all 0.6s ease;
+    cursor: pointer;
+  }
+  .s6 .photo:hover {
+    transform: scale(1.05);
+  }
+
+  .s6 .doodle-asterisk-s6 { animation: float 4s ease-in-out infinite, rotate 30s linear infinite; }
+  .s6 .doodle-swoosh-s6 { animation: float 5s ease-in-out infinite 1s; }
+
+  .s6 .center .title {
+    animation: slideInLeft 0.8s ease-out 0.2s both;
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  .s6 .center .title:hover {
+    letter-spacing: -0.01em;
+    text-shadow: 0 8px 20px rgba(0,0,0,0.15);
+  }
+
+  .s6 .contact { animation: fadeInUp 0.8s ease-out 0.3s both; }
+  .s6 .contact .item {
+    transition: all 0.3s ease;
+    cursor: pointer;
+  }
+  .s6 .contact .item:hover {
+    transform: translateY(-3px);
+  }
+  .s6 .contact .item:hover .val {
+    text-shadow: 0 4px 12px rgba(0,0,0,0.12);
+    letter-spacing: 0.015em;
+  }
+
+</style>
+
+<script src="deck-stage.js"></script>
+</head>
+<body>
+
+<deck-stage width="1920" height="1080">
+
+  <!-- ================================================================ SLIDE 1 — PORTADA -->
+  <section class="s1 bg-cream" data-label="01 Portada">
+    <div class="crosshair tl"></div>
+    <div class="crosshair tr"></div>
+    <div class="crosshair bl"></div>
+    <div class="crosshair br"></div>
+
+    <div class="top-row">
+      <div class="brand-mark">ZOOMWITHTARA</div>
+      <div class="meta">PROPUESTA · 05 · 2026</div>
+    </div>
+
+    <img src="assets/doodle-oval.png" class="doodle tint-orange doodle-oval-s1" alt="" />
+    <img src="assets/doodle-smiley.png" class="doodle tint-black doodle-smiley-s1" alt="" />
+    <img src="assets/doodle-asterisk.png" class="doodle tint-orange doodle-asterisk-s1" alt="" />
+
+    <div class="stack">
+      <div class="for-line">
+        <span class="rule"></span>
+        <span class="label">Propuesta comercial para</span>
+      </div>
+      <h1 class="coca-title">COCA-COLA.</h1>
+      <div class="studio-line">
+        <span class="studio">STUDIO</span>
+        <span class="colombia">— Colombia, 2026.</span>
+      </div>
+      <div class="by-line" style="display:none">
+        <span>presentada por</span>
+        <strong>Sebastián Tarazona · Zoomwithtara</strong>
+      </div>
+    </div>
+
+    <div class="lockup">
+      <div class="pair">
+        <div class="badge"><img src="assets/photo-17.jpg" alt="Sebastián" /></div>
+        <div class="label">Zoomwithtara<span class="sub">Sebastián Tarazona</span></div>
+      </div>
+      <span class="x">×</span>
+      <div class="pair">
+        <div class="badge" style="background:#F40009"><img src="assets/coke-circle.png" alt="Coke Studio" /></div>
+        <div class="label">Coke Studio<span class="sub">Colombia · 2026</span></div>
+      </div>
+    </div>
+
+    <div class="slogan">
+      <span>Producción audiovisual <span style="color:var(--orange)">+ IA</span>, en un solo cerebro.</span>
+      <span class="pg">01 / 06</span>
+    </div>
+  </section>
+
+  <!-- ================================================================ SLIDE 2 — SOBRE NOSOTROS -->
+  <section class="s2" data-label="02 Sobre Zoomwithtara">
+    <div class="grid">
+      <div class="photo">
+        <img src="assets/doodle-crown.png" class="doodle tint-white photo-doodle" alt="" />
+        <div class="photo-tag">— Sebastián, fundador.</div>
+      </div>
+      <div class="right">
+        <div class="title-block">
+          <div class="eyebrow-row"><span class="eyebrow-dot"></span><span class="eyebrow">02 · Sobre nosotros</span></div>
+          <h2 class="title">Audiovisual <em>Project Management.</em></h2>
+          <div class="sub">End-to-end + una capa de IA que ningún gestor del mercado tiene.</div>
+        </div>
+
+        <p class="copy">Ejecutamos proyectos audiovisuales de principio a fin — dirección de equipo, coordinación de foto y video, reclutamiento de crew, streaming y entrega. Cumplimos tiempos, recursos y entregables sin sorpresas.</p>
+
+        <div class="stats">
+          <div class="stat">
+            <div class="num"><em>+50</em></div>
+            <div class="lbl">Eventos gestionados</div>
+          </div>
+          <div class="stat">
+            <div class="num">LATAM</div>
+            <div class="lbl">Cobertura · Colombia base</div>
+          </div>
+          <div class="stat">
+            <div class="num">100%</div>
+            <div class="lbl">Equipo freelance curado</div>
+          </div>
+        </div>
+
+        <div class="services-row">
+          <span class="chip star">Audiovisual PM</span>
+          <span class="chip">Dirección de equipo</span>
+          <span class="chip">Foto + video</span>
+          <span class="chip">Streaming</span>
+          <span class="chip">Crew recruiting</span>
+          <span class="chip">Automatizaciones IA</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="slide-footer">
+      <span class="l"><span class="num">02</span><span>· Sobre Zoomwithtara</span></span>
+      <span class="r"><span>Propuesta Coca-Cola Studio</span><span>02 / 06</span></span>
+    </div>
+  </section>
+
+  <!-- ================================================================ SLIDE 3 — METODOLOGÍA -->
+  <section class="s3" data-label="03 Metodología">
+    <img src="assets/doodle-wave.png" class="doodle tint-orange doodle-wave-s3" alt="" />
+
+    <div class="header">
+      <div class="eyebrow-row"><span class="eyebrow-dot"></span><span class="eyebrow">03 · Metodología</span></div>
+      <h2 class="title">Así <em>trabajamos</em> cada proyecto.</h2>
+    </div>
+
+    <div class="steps">
+      <div class="step">
+        <div class="num">01</div>
+        <h3>Briefing.</h3>
+        <p>Entendemos el objetivo del evento, audiencia y entregables esperados antes de mover un dedo.</p>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <h3>Pre-producción.</h3>
+        <p>Crew, locaciones, equipos y cronograma. Plan que se ejecuta solo el día del evento.</p>
+      </div>
+      <div class="step">
+        <div class="num">03</div>
+        <h3>Día del evento.</h3>
+        <p>Dirección de equipo en sitio. Streaming, foto, video, redes en tiempo real — sin caídas.</p>
+      </div>
+      <div class="step">
+        <div class="num">04</div>
+        <h3>Entregables.</h3>
+        <p>Materiales finales en versiones por plataforma, en los tiempos acordados.</p>
+      </div>
+    </div>
+
+    <div class="diff">
+      <div class="lbl"><strong>Lo que nos diferencia.</strong> Lo único que no tienen los demás:</div>
+      <div class="divider"></div>
+      <div class="copy">Mientras el evento ocurre, nuestras <strong>automatizaciones IA</strong> publican el material, responden DMs y comentarios con palabras clave, y empiezan a recolectar la base de datos del público — todo activo desde el minuto cero del evento.</div>
+    </div>
+
+    <div class="slide-footer">
+      <span class="l"><span class="num">03</span><span>· Metodología y diferencial</span></span>
+      <span class="r"><span>Propuesta Coca-Cola Studio</span><span>03 / 06</span></span>
+    </div>
+  </section>
+
+  <!-- ================================================================ SLIDE 4 — COCA-COLA STUDIO (red) -->
+  <section class="s4 bg-coca" data-label="04 Propuesta Coca-Cola">
+    <div class="corner-mark">PROPUESTA · 04 / 06</div>
+    <div class="corner-mark-r">CONFIDENTIAL · 2026</div>
+    <div class="coke-stamp"><img src="assets/coke-circle.png" alt="Coke Studio" /></div>
+
+    <div class="hero">
+      <span class="for">una propuesta hecha para</span>
+      <h2 class="name">
+        <span>COCA-COLA</span>
+        <span class="studio">STUDIO COLOMBIA.</span>
+      </h2>
+    </div>
+
+    <div class="flow">
+      <div class="step">
+        <div class="num">01 — EN VIVO</div>
+        <h3>Video con CTA.</h3>
+        <p>El contenido audiovisual del evento incluye un llamado claro: <em>"escribe X palabra"</em>.</p>
+      </div>
+      <div class="step">
+        <div class="num">02 — AUDIENCIA</div>
+        <h3>Comentario activo.</h3>
+        <p>La audiencia comenta la palabra clave. Cada comentario es un lead capturado.</p>
+      </div>
+      <div class="step">
+        <div class="num">03 — IA</div>
+        <h3>Respuesta auto.</h3>
+        <p>Una automatización envía descuento, sorteo o recompensa por DM. Sin retraso, sin gestor manual.</p>
+      </div>
+      <div class="step">
+        <div class="num">04 — DATA</div>
+        <h3>Base entregada.</h3>
+        <p>Coca-Cola recibe la base de datos de participantes lista para usar — sin tocarla nadie del equipo.</p>
+      </div>
+    </div>
+
+    <div class="pillars">
+      <div class="pillar"><span class="n">A</span> Producción audiovisual completa.</div>
+      <div class="pillar"><span class="n">B</span> Automatización de mensajería en vivo.</div>
+      <div class="pillar"><span class="n">C</span> Recolección y entrega de datos de audiencia.</div>
+    </div>
+  </section>
+
+  <!-- ================================================================ SLIDE 5 — REFERENCIAS -->
+  <section class="s5 bg-cream" data-label="05 Referencias">
+    <div class="header">
+      <div>
+        <div class="eyebrow-row"><span class="eyebrow-dot"></span><span class="eyebrow">05 · Referencias</span></div>
+        <h2 class="title">Marcas con las que <em>hemos trabajado</em>.</h2>
+      </div>
+      <div class="right">
+        <div class="num">+50</div>
+        <div class="lbl">Proyectos entregados</div>
+      </div>
+    </div>
+
+    <div class="logos">
+      <div class="cell"><img src="assets/tile-spotify.jpg" alt="Spotify" /></div>
+      <div class="cell"><img src="assets/tile-sony.jpg" alt="Sony" /></div>
+      <div class="cell"><img src="assets/tile-ean.jpg" alt="Universidad EAN" /></div>
+      <div class="cell"><img src="assets/tile-evoto.jpg" alt="Evoto" /></div>
+      <div class="cell"><img src="assets/tile-bogota.jpg" alt="Bogotá Mi Ciudad Mi Casa" /></div>
+      <div class="cell stat-card">
+        <div class="stat-num">+10</div>
+        <div class="stat-lbl">marcas bajo NDA</div>
+      </div>
+    </div>
+
+    <div class="quote">
+      <div class="text">"Tiempos cumplidos, presupuesto cumplido,<br/><strong>equipo gestionado de principio a fin.</strong> Sin sorpresas."</div>
+      <div class="credit">— Modelo de operación<br/>Zoomwithtara · 2026</div>
+    </div>
+
+    <div class="slide-footer">
+      <span class="l"><span class="num">05</span><span>· Referencias</span></span>
+      <span class="r"><span>Propuesta Coca-Cola Studio</span><span>05 / 06</span></span>
+    </div>
+  </section>
+
+  <!-- ================================================================ SLIDE 6 — CIERRE -->
+  <section class="s6 bg-orange" data-label="06 Hablemos">
+    <div class="photo"></div>
+    <img src="assets/doodle-asterisk.png" class="doodle tint-white doodle-asterisk-s6" alt="" />
+    <img src="assets/doodle-swoosh.png" class="doodle tint-white doodle-swoosh-s6" alt="" />
+
+    <div class="content">
+      <div class="top">
+        <div class="eyebrow-row"><span class="eyebrow-dot" style="background:white"></span><span class="eyebrow" style="color:white">06 · Hablemos</span></div>
+        <div class="eyebrow" style="color:rgba(255,255,255,0.75)">Zoomwithtara · 2026</div>
+      </div>
+
+      <div class="center">
+        <span class="for-hand">una llamada de 30 min basta para empezar.</span>
+        <h2 class="title">Hablemos.</h2>
+        <p class="sub">Planeamos juntos el primer evento de Coca-Cola Studio Colombia con producción audiovisual + automatización integrada desde el día uno.</p>
+      </div>
+
+      <div class="contact">
+        <div class="item">
+          <div class="lbl">Nombre</div>
+          <div class="val">Sebastián Tarazona</div>
+        </div>
+        <div class="item">
+          <div class="lbl">Instagram / TikTok</div>
+          <div class="val">@zoomwith_tarara</div>
+        </div>
+        <div class="item">
+          <div class="lbl">LinkedIn</div>
+          <div class="val">Sebastian Tarazona</div>
+        </div>
+        <div class="item">
+          <div class="lbl">Email · WhatsApp</div>
+          <div class="val">+57 322 200 8039</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</deck-stage>
+
+</body>
+</html>
